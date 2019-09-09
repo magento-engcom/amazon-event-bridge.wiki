@@ -1,7 +1,7 @@
 # Technical Design
 
 ## Introduction
-Extension `amazon-event-bridge` is supposed to add basic Event Bridge integration capabilities to Magento by providing a set of service contracts which provide access to AWS API.
+Extension `amazon-event-bridge` is supposed to add basic Event Bridge integration capabilities to Magento by providing a set of service contracts which provide access to AWS API. All of the logic is already implemented in a AWS SKD for PHP allowing the extension to take it into advantage and only introduce service contracts and adapters to the existing Magento services.
 
 ## Contracts
 Minimal implementation of the service contracts for this purpose may be composed just from couple of interfaces:
