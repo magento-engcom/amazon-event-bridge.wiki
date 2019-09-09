@@ -1,1 +1,49 @@
 # Technical Design
+
+## Introduction
+Extension `amazon-event-bridge` is supposed to add basic Event Bridge integration capabilities to Magento by providing a set of service contracts which provide access to AWS API.
+
+## Contracts
+Minimal implementation of the service contracts for this purpose may be composed just from couple of interfaces:
+ * event data container, allowing storing of arbitrary data and all of the required event attributes
+```php
+interface EventInterface
+{
+    /**
+     * @param string $eventBusName
+     * @return void
+     */
+     public function setEventBusName(string $eventBusName): void
+
+    /**
+     * @param string[] $resources
+     * @return void
+     */
+     public function setResources(array $resources): void
+    
+    /**
+     * @param array $data
+     * @return void
+     */
+    public function setData(array $data): void
+}
+```
+ * service handling dispatching of the events.
+```php
+interface PutEventsInterface
+{
+    /**
+     * @param EventInterface[] $events
+     * @return void
+     */
+    public function putEvents(array $events): void
+}
+```
+
+## Theory of Operation
+Implementation for the service contracts should provide a facade over AWS SDK for PHP seamlessly integrating common Magento practices with the SDK capabilities. Event objects may be created by a factory, taking into account all of the required fields and their values based on xml configuration of the event bus. Event dispatching service should handle authentication with AWS API and transport data by proxying it to the contracts present in the SDK.
+
+## Further considerations
+1. XML configuration must be designed and declared for the Event Bus client and events
+2. Factory may be designed to construct clients and event objects
+3. Multiple types of clients may be implemented on top of the described service contract, e. g. synchronous and async.
