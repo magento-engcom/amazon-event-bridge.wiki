@@ -10,22 +10,58 @@ Minimal implementation of the service contracts for this purpose may be composed
 interface EventInterface
 {
     /**
-     * @param string $eventBusName
-     * @return void
+     * Get the event bus name
+     *
+     * The event bus that will receive the event
+     *
+     * @return string
      */
-     public function setEventBusName(string $eventBusName): void
+    public function getEventBusName(): ?string;
 
     /**
-     * @param string[] $resources
-     * @return void
+     * Get event resources
+     *
+     * AWS resources, identified by Amazon Resource Name (ARN), that the event primarily concerns
+     *
+     * @return string[]
      */
-     public function setResources(array $resources): void
-    
+     public function getResources(): ?array;
+
     /**
-     * @param array $data
-     * @return void
+     * Get event detail
+     *
+     * Data payload of the event
+     *
+     * @return array
      */
-    public function setData(array $data): void
+    public function getDetail(): ?array;
+
+    /**
+     * Get event detail type
+     *
+     * Free-form string used to decide which fields to expect in the event detail
+     *
+     * @return string
+     */
+    public function getDetailType(): ?string;
+
+    /**
+     * Get event source
+     *
+     * The source of the event
+     *
+     * @return string
+     */
+    public function getSource(): ?string;
+
+    /**
+     * Get time of event
+     *
+     * The timestamp of the event. string|DateTime or anything parsable by strtotime
+     *
+     * @return string
+     */
+    public function getTime(): ?string;
 }
 ```
  * service handling dispatching of the events.
