@@ -27,5 +27,5 @@ Access to an AWS account is required for this guide.
 
 ### Test Integration
 1. Use the test command in AmazonEventBridge module `bin/magento eventbridge:test`. There is no output, check var/log/debug.log for errors
-2. Navigate to the SQS queue you created before and used in the event bridge rule
-3. Poll for messages and you should see a TestEvent entry
+2. Pull message from SQS using `bin/magento eventbridge:sqs:receive --queue=<SQS QUEUE URL>`
+    - Or navigate to the SQS queue you created before and used in the event bridge rule
