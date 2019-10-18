@@ -22,7 +22,7 @@ Access to an AWS account is required for this guide.
 
 ### Configure extension in Magento
 1. In Magento admin go to Stores -> Configuration -> Services -> Amazon Event Bridge
-2. Fill in all fields (use credentials for IAM user created earlier) (you can get the region from AWS urls)
+2. Fill in all fields (use credentials for IAM user created earlier)
 3. Save configuration
 
 ### Test Integration
