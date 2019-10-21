@@ -21,7 +21,7 @@ To provide the ability to develop the project locally we introduced flow that ca
 3.  Git clone the [`amazon-event-bridge`](git@github.com:magento-engcom/amazon-event-bridge.git) repository into the appropriate directory inside `ext`:
 
     ```bash
-    git clone git@github.com:magento/amazon-event-bridge.git ext/magento/amazon-event-bridge
+    git clone git@github.com:magento-engcom/amazon-event-bridge.git ext/magento/amazon-event-bridge
     ```
 
 3.  Update Composer settings for the project to allow a better development workflow:
